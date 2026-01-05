@@ -58,3 +58,23 @@ button {
     margin: 5px;
     border-radius: 8px;
 }
+
+/* Swipe Gesture (Mobile) */
+let startX = 0;
+
+catImage.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+});
+
+catImage.addEventListener("touchend", (e) => {
+    const endX = e.changedTouches[0].clientX;
+    const diffX = endX - startX;
+
+    if (diffX > 50) {
+        // Swipe Right → Like
+        likeBtn.click();
+    } else if (diffX < -50) {
+        // Swipe Left → Dislike
+        dislikeBtn.click();
+    }
+});
